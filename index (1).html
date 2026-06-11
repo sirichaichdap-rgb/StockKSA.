@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คลองสวนแอร์ สโตร์</title>
+<script>
+const API_URL="https://script.google.com/macros/s/AKfycbxCMXs5ZeW8SYU_AU7jCcygtPTVLjBbZNbfMzh0IiAobjdRr_UQbLSkL_ljcorokOgA/exec";
+
+async function loadStock(){
+ const res=await fetch(API_URL);
+ const data=await res.json();
+ const tbody=document.getElementById("stockBody");
+ tbody.innerHTML="";
+ data.forEach(x=>{
+   tbody.innerHTML += `<tr>
+   <td>${x.barcode}</td>
+   <td>${x.part_name}</td>
+   <td>${x.unit||""}</td>
+   <td>${x.stock}</td>
+   </tr>`;
+ });
+}
+
+window.onload=loadStock;
+</script>
+<style>
+body{font-family:sans-serif;padding:20px}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:8px}
+th{background:#eee}
+</style>
+</head>
+<body>
+<h1>🏪 คลองสวนแอร์ สโตร์</h1>
+<p>ตัวอย่างไฟล์ HTML เชื่อม Google Apps Script</p>
+
+<table>
+<thead>
+<tr>
+<th>รหัสสินค้า</th>
+<th>ชื่ออะไหล่</th>
+<th>หน่วยนับ</th>
+<th>คงเหลือ</th>
+</tr>
+</thead>
+<tbody id="stockBody"></tbody>
+</table>
+
+</body>
+</html>
